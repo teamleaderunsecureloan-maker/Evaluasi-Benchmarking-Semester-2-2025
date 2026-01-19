@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FGD Evaluasi Benchmarking Kredit Pensiun</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+min-height: 100vh;
+padding: 20px;
+color: #333;
+}
+
+.container {
+max-width: 1400px;
+margin: 0 auto;
+}
+
+header {
+background: white;
+padding: 40px;
+border-radius: 15px;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+margin-bottom: 30px;
+text-align: center;
+border-top: 5px solid #2a5298;
+}
+
+header h1 {
+color: #1e3c72;
+font-size: 2.8em;
+margin-bottom: 10px;
+font-weight: 700;
+}
+
+header .subtitle {
+color: #2a5298;
+font-size: 1.3em;
+font-weight: 600;
+margin-bottom: 15px;
+}
+
+header p {
+color: #666;
+font-size: 1.05em;
+line-height: 1.6;
+}
+
+.nav-tabs {
+display: flex;
+gap: 12px;
+margin-bottom: 30px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.nav-tabs button {
+padding: 15px 28px;
+border: none;
+background: white;
+color: #1e3c72;
+font-size: 1.05em;
+font-weight: 600;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-tabs button.active {
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+color: white;
+transform: translateY(-3px);
+box-shadow: 0 6px 15px rgba(30, 60, 114, 0.4);
+}
+
+.nav-tabs button:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tab-content {
+display: none;
+animation: fadeIn 0.4s ease;
+}
+
+.tab-content.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+background: white;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+margin-bottom: 25px;
+}
+
+.card h2 {
+color: #1e3c72;
+margin-bottom: 25px;
+font-size: 2em;
+border-bottom: 4px solid #2a5298;
+padding-bottom: 12px;
+}
+
+.card h3 {
+color: #2a5298;
+margin-top: 25px;
+margin-bottom: 18px;
+font-size: 1.4em;
+}
+
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+margin-bottom: 30px;
+}
+
+.metric-card {
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+color: white;
+padding: 25px;
+border-radius: 12px;
+text-align: center;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+transition: transform 0.3s ease;
+}
+
+.metric-card:hover {
+transform: translateY(-5px);
+}
+
+.metric-card .value {
+font-size: 2.8em;
+font-weight: bold;
+margin: 12px 0;
+}
+
+.metric-card .label {
+font-size: 1em;
+opacity: 0.95;
+}
+
+.problem-box {
+background: #fff5f5;
+border-left: 5px solid #e74c3c;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+
+.problem-box h4 {
+color: #c0392b;
+margin-bottom: 12px;
+font-size: 1.3em;
+}
+
+.problem-box p {
+color: #555;
+line-height: 1.7;
+margin-bottom: 10px;
+}
+
+.solution-box {
+background: #f0f9ff;
+border-left: 5px solid #3498db;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+
+.solution-box h4 {
+color: #2980b9;
+margin-bottom: 12px;
+font-size: 1.3em;
+}
+
+.solution-box ul {
+margin-left: 20px;
+color: #555;
+}
+
+.solution-box li {
+margin-bottom: 10px;
+line-height: 1.7;
+}
+
+.warning-box {
+background: #fffbeb;
+border-left: 5px solid #f59e0b;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+
+.warning-box strong {
+color: #d97706;
+display: block;
+margin-bottom: 10px;
+font-size: 1.1em;
+}
+
+.warning-box p {
+color: #555;
+line-height: 1.7;
+}
+
+.success-box {
+background: #f0fdf4;
+border-left: 5px solid #10b981;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+
+.success-box h4 {
+color: #059669;
+margin-bottom: 12px;
+font-size: 1.3em;
+}
+
+.success-box p {
+color: #555;
+line-height: 1.7;
+margin-bottom: 10px;
+}
+
+.chart-container {
+position: relative;
+height: 400px;
+margin-bottom: 30px;
+}
+
+.area-comparison {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 25px;
+margin-bottom: 25px;
+}
+
+.area-list {
+background: #f8f9fa;
+padding: 20px;
+border-radius: 10px;
+max-height: 450px;
+overflow-y: auto;
+}
+
+.area-item {
+padding: 15px;
+margin-bottom: 10px;
+background: white;
+border-left: 5px solid #10b981;
+border-radius: 6px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.area-item.passive {
+border-left-color: #e74c3c;
+}
+
+.area-item .name {
+font-weight: 600;
+color: #333;
+font-size: 1.05em;
+}
+
+.area-item .value {
+background: #10b981;
+color: white;
+padding: 6px 15px;
+border-radius: 20px;
+font-size: 0.95em;
+font-weight: 600;
+}
+
+.area-item.passive .value {
+background: #e74c3c;
+}
+
+.filter-section {
+background: #f8f9fa;
+padding: 20px;
+border-radius: 10px;
+margin-bottom: 25px;
+}
+
+.filter-section label {
+display: inline-block;
+margin-right: 15px;
+font-weight: 600;
+color: #333;
+}
+
+.filter-section select {
+padding: 10px 15px;
+border: 2px solid #2a5298;
+border-radius: 6px;
+font-size: 0.98em;
+cursor: pointer;
+margin-right: 10px;
+background: white;
+}
+
+.comparison-table {
+width: 100%;
+border-collapse: collapse;
+margin-bottom: 25px;
+}
+
+.comparison-table th {
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+color: white;
+padding: 15px;
+text-align: left;
+font-weight: 600;
+}
+
+.comparison-table td {
+padding: 15px;
+border-bottom: 1px solid #e5e7eb;
+}
+
+.comparison-table tr:hover {
+background: #f8f9fa;
+}
+
+.comparison-table .good {
+color: #10b981;
+font-weight: 600;
+}
+
+.comparison-table .bad {
+color: #e74c3c;
+font-weight: 600;
+}
+
+.intelligence-catalog {
+display: grid;
+gap: 20px;
+}
+
+.intel-card {
+background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+padding: 20px;
+border-radius: 10px;
+border-left: 5px solid #2a5298;
+}
+
+.intel-card.highlight {
+border-left-color: #f39c12;
+background: linear-gradient(135deg, #fff9e6 0%, #ffe6cc 100%);
+}
+
+.intel-card h4 {
+color: #1e3c72;
+margin-bottom: 10px;
+font-size: 1.2em;
+}
+
+.intel-card .bank {
+font-weight: bold;
+color: #2a5298;
+margin-bottom: 8px;
+}
+
+.intel-card .location {
+font-size: 0.9em;
+color: #666;
+margin-bottom: 10px;
+}
+
+.intel-card .description {
+color: #333;
+line-height: 1.6;
+font-size: 0.95em;
+}
+
+.action-checklist {
+background: #f8f9fa;
+padding: 25px;
+border-radius: 10px;
+margin-bottom: 20px;
+}
+
+.action-item {
+background: white;
+padding: 20px;
+margin-bottom: 15px;
+border-radius: 8px;
+border-left: 5px solid #10b981;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.action-item h4 {
+color: #1e3c72;
+margin-bottom: 10px;
+font-size: 1.2em;
+}
+
+.action-item .action-desc {
+color: #555;
+line-height: 1.7;
+margin-bottom: 12px;
+}
+
+.action-item .action-how {
+background: #f0f9ff;
+padding: 15px;
+border-radius: 6px;
+margin-top: 10px;
+}
+
+.action-item .action-how strong {
+color: #2a5298;
+display: block;
+margin-bottom: 8px;
+}
+
+.action-item .action-how ul {
+margin-left: 20px;
+color: #555;
+}
+
+.action-item .action-how li {
+margin-bottom: 6px;
+}
+
+.commitment-box {
+background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+color: white;
+padding: 30px;
+border-radius: 12px;
+text-align: center;
+margin-bottom: 20px;
+}
+
+.commitment-box h3 {
+font-size: 1.8em;
+margin-bottom: 15px;
+}
+
+.commitment-box p {
+font-size: 1.1em;
+line-height: 1.7;
+margin-bottom: 20px;
+}
+
+.commitment-box .highlight-stat {
+background: rgba(255, 255, 255, 0.2);
+padding: 20px;
+border-radius: 8px;
+margin-top: 20px;
+}
+
+.commitment-box .highlight-stat .stat {
+font-size: 2.5em;
+font-weight: bold;
+margin: 10px 0;
+}
+
+@media (max-width: 768px) {
+header h1 {
+font-size: 2em;
+}
+
+.nav-tabs {
+flex-direction: column;
+}
+
+.nav-tabs button {
+width: 100%;
+}
+
+.area-comparison {
+grid-template-columns: 1fr;
+}
+
+.chart-container {
+height: 300px;
+}
+}
+
+.footer {
+text-align: center;
+color: white;
+margin-top: 40px;
+padding: 25px;
+font-size: 0.95em;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🎯 FGD Evaluasi Benchmarking</h1>
+<div class="subtitle">Kredit Pensiun</div>
+<p><strong>Fokus Diskusi:</strong> Memahami gap kualitas benchmarking & komitmen kita untuk perbaikan di level eksekusi lapangan</p>
+</header>
+
+<div class="nav-tabs">
+<button class="tab-btn active" onclick="switchTab('situasi')">📊 Situasi Saat Ini</button>
+<button class="tab-btn" onclick="switchTab('masalah')">⚠️ 3 Masalah Kritis</button>
+<button class="tab-btn" onclick="switchTab('perbandingan')">📈 Perbandingan Area</button>
+<button class="tab-btn" onclick="switchTab('contoh')">💡 Contoh Berkualitas</button>
+<button class="tab-btn" onclick="switchTab('action')">✅ Action Plan</button>
+</div>
+
+<!-- TAB 1: SITUASI SAAT INI -->
+<div id="situasi" class="tab-content active">
+<div class="card">
+<h2>Situasi Saat Ini: Sekilas Data Benchmarking Kita</h2>
+
+<div class="warning-box">
+<strong>🎯 Tujuan Sesi Ini:</strong>
+<p>Bukan untuk menyalahkan, tetapi untuk bersama-sama memahami gap yang ada dan berkomitmen untuk perbaikan konkret di level eksekusi lapangan.</p>
+</div>
+
+<div class="metrics-grid">
+<div class="metric-card">
+<div class="label">Total Input Benchmarking</div>
+<div class="value">444</div>
+<div class="label" style="font-size: 0.9em; margin-top: 8px;">Bulan 8-12 (5 bulan)</div>
+</div>
+<div class="metric-card">
+<div class="label">Rata-rata Rate Kompetitor</div>
+<div class="value">10.8%</div>
+<div class="label" style="font-size: 0.9em; margin-top: 8px;">Rentang: 10.45% - 11.62%</div>
+</div>
+<div class="metric-card">
+<div class="label">Bank Paling Sering Di-Benchmark</div>
+<div class="value">Mantap</div>
+<div class="label" style="font-size: 0.9em; margin-top: 8px;">Diikuti BNI & BRI</div>
+</div>
+<div class="metric-card" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+<div class="label">PIC Tidak Tahu Asuransi</div>
+<div class="value">44%</div>
+<div class="label" style="font-size: 0.9em; margin-top: 8px;">⚠️ Indikator Analisis Kurang Mendalam</div>
+</div>
+</div>
+
+<h3>Tren Aktivitas Benchmarking (Bulan 8-12)</h3>
+<div class="chart-container">
+<canvas id="activityChart"></canvas>
+</div>
+
+<div class="warning-box">
+<strong>📉 Apa yang Terlihat dari Grafik:</strong>
+<p>Aktivitas benchmarking sangat fluktuatif. Sangat tinggi di Bulan 9 (143 input), kemudian drop drastis ke 66 di Bulan 11. Ini menunjukkan benchmarking belum menjadi <strong>rutinitas konsisten</strong> yang terintegrasi dalam pekerjaan sehari-hari.</p>
+</div>
+
+<h3>Tren Pricing Kompetitor</h3>
+<div class="chart-container">
+<canvas id="pricingChart"></canvas>
+</div>
+
+<div class="warning-box">
+<strong>💰 Insight Pasar:</strong>
+<p>Rate kompetitor berfluktuasi (10.45%-11.62%), dengan kenaikan signifikan di Bulan 12. Provisi juga naik signifikan di Bulan 11 (1.20%). Pasar kredit pensiun sangat dinamis, sehingga <strong>monitoring konsisten dan analisis mendalam</strong> sangat krusial.</p>
+</div>
+</div>
+</div>
+
+<!-- TAB 2: 3 MASALAH KRITIS -->
+<div id="masalah" class="tab-content">
+<div class="card">
+<h2>3 Masalah Kritis yang Harus Kita Perbaiki</h2>
+
+<div class="problem-box">
+<h4>❌ Masalah #1: Fokus Terlalu Sempit pada Harga</h4>
+<p><strong>Data:</strong> 88.96% PIC mengetahui rate kompetitor, tetapi 44.14% TIDAK mengetahui detail ketentuan asuransi.</p>
+<p><strong>Artinya:</strong> Kita hanya fokus pada angka suku bunga, tanpa memahami <strong>struktur biaya lengkap</strong> dan <strong>nilai tambah</strong> yang ditawarkan kompetitor (asuransi, skema khusus, fleksibilitas, dll).</p>
+<p><strong>Dampak:</strong> Intelijen yang kita kumpulkan kurang mendalam.</p>
+</div>
+
+<div class="problem-box">
+<h4>❌ Masalah #2: Deskripsi Skema Khusus yang Sangat Singkat & Copy-Paste</h4>
+<p><strong>Data:</strong> 6.38% deskripsi skema khusus di bawah 20 karakter (misal: "tidak ada", "sama saja", "-").</p>
+<p><strong>Artinya:</strong> Banyak PIC yang mungkin tidak melakukan <strong>investigasi mendalam</strong> terhadap fitur unik kompetitor.</p>
+<p><strong>Dampak:</strong> Kita kehilangan informasi tentang inovasi atau keunggulan kompetitor yang seharusnya bisa menjadi pembelajaran atau peluang untuk kita.</p>
+</div>
+
+<div class="problem-box">
+<h4>❌ Masalah #3: Konsistensi Aktivitas yang Sangat Tidak Merata</h4>
+<p><strong>Data:</strong> Perbedaan drastis antara area paling aktif (43 input dalam 5 bulan) vs area paling pasif (4 input dalam 5 bulan).</p>
+<p><strong>Artinya:</strong> Pemahaman dan komitmen terhadap pentingnya benchmarking belum merata. Sebagian area melihat ini sebagai <strong>alat strategis</strong>, sebagian lain <strong>bukan jadi pekerjaan prioritas</strong>.</p>
+<p><strong>Dampak:</strong> Ketimpangan kualitas intelijen antar area, yang berdampak pada ketimpangan kemampuan bersaing di pasar.</p>
+</div>
+
+<div class="warning-box">
+<strong>🔍 Pertanyaan untuk Refleksi:</strong>
+<p>Dari 3 masalah di atas, mana yang paling terasa di area Anda? Apa yang menurut Anda menjadi penyebab utamanya?</p>
+</div>
+</div>
+</div>
+
+<!-- TAB 3: PERBANDINGAN AREA -->
+<div id="perbandingan" class="tab-content">
+<div class="card">
+<h2>Perbandingan Kinerja Area: Siapa yang Aktif, Siapa yang Perlu Dukungan</h2>
+
+<div class="warning-box">
+<strong>⚖️ Catatan Penting:</strong>
+<p>Ini bukan tentang "menyalahkan" area yang pasif. Ini tentang <strong>belajar dari area yang aktif</strong> dan memberikan <strong>dukungan untuk area yang perlu diberikan perhatian lebih</strong>.</p>
+</div>
+
+<div class="filter-section">
+<label>Filter Regional:</label>
+<select id="regionalFilter" onchange="updateAreaComparison()">
+<option value="">Semua Regional</option>
+<option value="REGIONAL I">REGIONAL I</option>
+<option value="REGIONAL II">REGIONAL II</option>
+<option value="REGIONAL III">REGIONAL III</option>
+<option value="REGIONAL IV">REGIONAL IV</option>
+</select>
+</div>
+
+<div class="area-comparison">
+<div>
+<h3>🟢 Area Paling Aktif (Top 10)</h3>
+<div class="area-list" id="activeAreasList"></div>
+</div>
+<div>
+<h3>🔴 Area yang Perlu Catch-Up (Bottom 10)</h3>
+<div class="area-list" id="passiveAreasList"></div>
+</div>
+</div>
+
+<h3>Perbandingan: Area Aktif vs Pasif</h3>
+<table class="comparison-table">
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Area Aktif (Contoh: Medan, Sukabumi)</th>
+<th>Area Pasif (Contoh: Surabaya, Purwokerto)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frekuensi Input</strong></td>
+<td class="good">✓ Konsisten 5 bulan aktif</td>
+<td class="bad">✗ Hanya 2 bulan aktif</td>
+</tr>
+<tr>
+<td><strong>Total Kontribusi</strong></td>
+<td class="good">✓ 39-43 input total</td>
+<td class="bad">✗ 4-7 input total</td>
+</tr>
+<tr>
+<td><strong>Pemahaman Program</strong></td>
+<td class="good">✓ Melihat sebagai alat strategis</td>
+<td class="bad">✗ Mungkin belum jadi prioritas pekerjaan</td>
+</tr>
+<tr>
+<td><strong>Kualitas Intelijen</strong></td>
+<td class="good">✓ Lebih detail & rutin</td>
+<td class="bad">✗ Mungkin di area nya sangat sulit mendapatkan informasi</td>
+</tr>
+</tbody>
+</table>
+
+<div class="solution-box">
+<h4>💡 Pembelajaran dari Area Aktif:</h4>
+<ul>
+<li><strong>Rutinitas:</strong> Benchmarking dijadwalkan rutin, bukan menunggu "sempat"</li>
+<li><strong>Investigasi:</strong> Tidak sekadar tanya rate, tetapi menggali skema lengkap</li>
+<li><strong>Mindset:</strong> Melihat benchmarking sebagai sumber intelijen, bukan tugas administratif</li>
+<li><strong>Network:</strong> Membangun hubungan baik dengan frontliner kompetitor untuk dapat informasi lebih dalam</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- TAB 4: CONTOH BERKUALITAS -->
+<div id="contoh" class="tab-content">
+<div class="card">
+<h2>Contoh Intelijen Berkualitas: Ini yang Kami Harapkan dari Anda</h2>
+
+<div class="success-box">
+<h4>✅ Apa itu Benchmarking Berkualitas?</h4>
+<p>Benchmarking berkualitas bukan sekadar mencatat angka rate. Yang kami butuhkan adalah <strong>pemahaman mendalam</strong> tentang:</p>
+<ul style="margin-left: 20px; margin-top: 10px;">
+<li>Struktur biaya lengkap (rate, provisi, admin, asuransi)</li>
+<li>Skema khusus atau keunggulan unik kompetitor</li>
+<li>Strategi mereka dalam menarik nasabah</li>
+<li>Kelemahan produk mereka yang bisa kita manfaatkan</li>
+</ul>
+</div>
+
+<div class="filter-section">
+<label>Filter Bank:</label>
+<select id="bankFilter" onchange="updateIntellijenCatalog()">
+<option value="">Semua Bank</option>
+<option value="BNI">BNI</option>
+<option value="Mantap">Bank Mantap</option>
+<option value="BRI">BRI</option>
+<option value="BPD">BPD</option>
+<option value="KB Bukopin">KB Bukopin</option>
+<option value="CAPITAL">Bank Capital</option>
+</select>
+</div>
+
+<h3>📚 Katalog Skema Unik Kompetitor (Contoh Riil dari Lapangan)</h3>
+<div class="intelligence-catalog" id="intelligenceCatalog"></div>
+
+<div class="warning-box">
+<strong>💬 Pertanyaan Kunci Saat Benchmarking:</strong>
+<p>Untuk mendapatkan informasi seperti contoh di atas, ini pertanyaan yang harus Anda tanyakan:</p>
+<ul style="margin-left: 20px; margin-top: 10px;">
+<li>"Apakah ada skema khusus atau keunggulan produk ini dibanding bank lain?"</li>
+<li>"Bagaimana cara asuransinya bekerja? Apa saja yang di-cover?"</li>
+<li>"Apakah ada biaya tersembunyi yang perlu nasabah tahu?"</li>
+<li>"Apa yang membuat nasabah pilih produk ini?"</li>
+<li>"Apakah ada persyaratan khusus yang lebih mudah atau lebih sulit?"</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- TAB 5: ACTION PLAN-->
+<div id="action" class="tab-content">
+<div class="card">
+<h2>Action Plan : Apa yang Harus Dilakukan Mulai Sekarang</h2>
+
+<div class="commitment-box">
+<h3>🎯 Pesan Utama</h3>
+<p>Informasi di lapangan tidak akan serta merta datang dengan sendirinya. Yang perlu berubah adalah CARA KITA mengeksekusinya di lapangan.</p>
+<div class="highlight-stat">
+<div class="stat">3 Aksi Konkret</div>
+<p style="margin-top: 10px;">Yang harus Kita lakukan SEGERA setelah FGD ini</p>
+</div>
+</div>
+
+<div class="action-checklist">
+<div class="action-item">
+<h4>✅ Aksi #1: Jadikan Benchmarking Rutinitas Bulanan</h4>
+<p class="action-desc"><strong>Masalah:</strong> Aktivitas benchmarking tidak konsisten, fluktuatif dari bulan ke bulan.</p>
+<p class="action-desc"><strong>Yang Harus Di Lakukan:</strong></p>
+<div class="action-how">
+<strong>Langkah Konkret:</strong>
+<ul>
+<li>Jadwalkan 1 hari khusus setiap bulan untuk benchmarking (misal: setiap tanggal 5)</li>
+<li>Alokasikan minimal 2-3 jam untuk kunjungan ke 3-4 bank kompetitor</li>
+<li>Jangan tunggu "sempat" - masukkan ke calendar dan perlakukan seperti meeting penting</li>
+<li>Buat reminder di HP Anda untuk aktivitas ini</li>
+</ul>
+<strong style="margin-top: 15px;">Target Minimal:</strong>
+<ul>
+<li>Minimal 8-10 input per bulan per PIC</li>
+<li>Konsisten setiap bulan, tidak boleh skip</li>
+</ul>
+</div>
+</div>
+
+<div class="action-item">
+<h4>✅ Aksi #2: Tingkatkan Kedalaman Investigasi</h4>
+<p class="action-desc"><strong>Masalah:</strong> 44% PIC tidak tahu detail asuransi, deskripsi skema khusus terlalu singkat.</p>
+<p class="action-desc"><strong>Yang Harus Di Lakukan:</strong></p>
+<div class="action-how">
+<strong>Checklist Wajib Setiap Benchmarking:</strong>
+<ul>
+<li>☐ Rate / Suku Bunga</li>
+<li>☐ Biaya Provisi & Administrasi</li>
+<li>☐ Detail Asuransi (cakupan, premi, cara bayar)</li>
+<li>☐ Skema Khusus / Keunggulan Unik</li>
+<li>☐ Persyaratan (lebih mudah/sulit dari kita?)</li>
+<li>☐ Proses Pencairan (lebih cepat/lambat?)</li>
+</ul>
+<strong style="margin-top: 15px;">Pertanyaan Penggali:</strong>
+<ul>
+<li>"Apa yang membedakan produk ini dari bank lain?"</li>
+<li>"Kalau ada nasabah yang compare dengan BWS, keunggulan Kita apa?"</li>
+<li>"Apakah ada program special atau promo saat ini?"</li>
+</ul>
+<strong style="margin-top: 15px;">Aturan Deskripsi:</strong>
+<ul>
+<li>DILARANG jawaban singkat seperti: "tidak ada", "sama saja", "-"</li>
+<li>Minimal 2-3 kalimat yang JELAS dan DESKRIPTIF</li>
+<li>Kalau memang tidak ada skema khusus, tulis: "Tidak ada skema khusus. Produk standar dengan rate kompetitif."</li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<h3 style="margin-top: 40px;">📋 Komitmen Kita Setelah FGD Ini</h3>
+<div class="solution-box">
+<h4>Yang Akan Berubah Mulai Bulan Depan:</h4>
+<ul>
+<li><strong>Frekuensi:</strong> Setiap area dibuat commit untuk input minimal 8-10 data per bulan</li>
+<li><strong>Kualitas:</strong> Setiap input diupayakan harus lengkap (6 aspek checklist terpenuhi)</li>
+<li><strong>Konsistensi:</strong> Tidak ada lagi bulan yang kosong atau hanya 1-2 input</li>
+<li><strong>Mindset:</strong> Benchmarking = Aktivitas Strategis, bukan beban administratif</li>
+</ul>
+</div>
+
+<div class="warning-box">
+<strong>⚠️ Konsekuensi Jika Tidak Berubah:</strong>
+<p>Jika setelah FGD ini tidak ada perbaikan signifikan dalam 2-3 bulan ke depan, maka:</p>
+<ul style="margin-left: 20px; margin-top: 10px;">
+<li>Area Kita akan kehilangan competitive intelligence yang krusial</li>
+<li>Kemampuan bersaing di pasar akan tertinggal dari area lain</li>
+<li>Management akan melakukan intervensi lebih dalam untuk memahami root cause</li>
+</ul>
+</div>
+
+<div class="commitment-box">
+<h3>💪 Komitmen Bersama</h3>
+<p>"Kita berkomitmen untuk mengubah cara kita melakukan benchmarking. Mulai bulan depan, kita akan konsisten, detail, dan melihat benchmarking sebagai senjata strategis untuk memenangkan pasar kredit pensiun."</p>
+<div class="highlight-stat" style="margin-top: 25px;">
+<p style="font-size: 1.2em; margin-bottom: 10px;"><strong>Target Kolektif:</strong></p>
+<div class="stat">100%</div>
+<p style="margin-top: 10px;">Area aktif dan konsisten dalam 3 bulan ke depan</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="footer">
+<p>Dashboard FGD Evaluasi Benchmarking Kredit Pensiun | 2026</p>
+</div>
+</div>
+
+<script>
+// Strategic Intelligence Data
+const strategicIntelligence = [
+{
+bank: "Bank Mantap",
+regional: "REGIONAL II",
+area: "SUKABUMI",
+title: "Asuransi Komprehensif dengan Cakupan Luas",
+description: "Produk asuransi mencakup asuransi jiwa sekaligus asuransi kredit. Perlindungan tidak hanya berlaku ketika debitur meninggal dunia, tetapi juga mencakup kondisi ketika debitur mengalami masalah kredit atau pensiunan (terutama janda penerima pensiun) teridentifikasi menikah kembali sehingga kehilangan hak pensiunnya. Cakupan asuransi memberikan perlindungan yang lebih luas terhadap berbagai risiko yang dapat memengaruhi kelangsungan pembayaran kredit.",
+highlight: true
+},
+{
+bank: "BNI",
+regional: "REGIONAL II",
+area: "CIREBON",
+title: "Kebijakan Tanpa Jaminan SK Pensiun Asli",
+description: "Untuk produk kredit pensiun di BNI, SK pensiun asli tidak dijaminkan. BNI dapat memberikan fasilitas kredit pensiun apabila peserta pensiun sudah ter-flagging di BNI, yang berarti kantor bayarnya telah dipastikan berada di BNI. Proses pemberian kredit tidak lagi memerlukan penyerahan SK pensiun asli, karena status pembayaran pensiun peserta sudah dipastikan dibayarkan di BNI.",
+highlight: true
+},
+{
+bank: "BNI",
+regional: "REGIONAL III",
+area: "SOLO",
+title: "Pemeriksaan Kesehatan Gratis untuk Calon Debitur",
+description: "Di BNI, calon debitur kredit pensiun akan menjalani pemeriksaan kesehatan terlebih dahulu di klinik rekanan BNI. Seluruh biaya pemeriksaan ditanggung oleh BNI, sehingga calon debitur tidak perlu mengeluarkan biaya tambahan. Langkah ini dilakukan untuk meminimalisir potensi risiko kematian dini akibat penyakit berat pada calon debitur. Debitur yang disetujui dipastikan memiliki risiko meninggal dunia yang relatif rendah, sehingga dapat mengurangi potensi klaim asuransi dalam waktu yang berdekatan dengan pencairan kredit.",
+highlight: true
+},
+{
+bank: "Bank Capital",
+regional: "REGIONAL III",
+area: "PEKALONGAN",
+title: "Pembayaran Premi Asuransi Digabung ke Angsuran Bulanan",
+description: "Di Bank Capital, pembayaran premi asuransi digabungkan ke dalam angsuran bulanan. Dengan sistem ini, premi tidak langsung dipotong saat pencairan kredit, sehingga jumlah dana yang diterima debitur terlihat lebih besar di awal. Skema tersebut membantu mengurangi beban biaya awal bagi debitur, karena pembayaran premi dilakukan secara bertahap bersama angsuran kredit.",
+highlight: true
+},
+{
+bank: "KB Bukopin",
+regional: "REGIONAL II",
+area: "SUBANG",
+title: "Program Referral Fee 1.3%",
+description: "KB Bukopin menawarkan referral fee sebesar 1.3% dari plafon kredit kepada pihak yang berhasil merekomendasikan calon debitur untuk mengajukan kredit pensiun. Ini menjadi bentuk apresiasi terhadap kontribusi pihak yang membantu memperluas penyaluran kredit pensiun.",
+highlight: false
+},
+{
+bank: "SMBC",
+regional: "REGIONAL II",
+area: "SUBANG",
+title: "Referral Fee Terstruktur per Jenis Produk",
+description: "Di SMBC, skema fasilitas kredit pensiun mencakup referral fee untuk Kredit Pensiun (Kupen) sebesar 1.2% hingga maksimal 1.6%, tergantung pada besaran plafon kredit. Referral fee untuk Kredit Pensiun Hybrid sebesar 2%. Struktur ini memberikan insentif yang proporsional berdasarkan jenis dan nilai kredit.",
+highlight: false
+}
+];
+
+// Initialize Dashboard
+function initDashboard() {
+loadCharts();
+updateAreaComparison();
+updateIntellijenCatalog();
+}
+
+// Load Charts
+function loadCharts() {
+drawActivityChart();
+drawPricingChart();
+}
+
+// Draw Activity Chart
+function drawActivityChart() {
+const activityData = [34, 143, 118, 66, 83];
+const ctx = document.getElementById('activityChart').getContext('2d');
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['Bulan 8', 'Bulan 9', 'Bulan 10', 'Bulan 11', 'Bulan 12'],
+datasets: [{
+label: 'Total Input Benchmarking',
+data: activityData,
+backgroundColor: [
+'rgba(30, 60, 114, 0.8)',
+'rgba(30, 60, 114, 1)',
+'rgba(30, 60, 114, 0.8)',
+'rgba(231, 76, 60, 0.9)',
+'rgba(30, 60, 114, 0.8)'
+],
+borderColor: '#1e3c72',
+borderWidth: 2,
+borderRadius: 8
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: { display: false },
+title: {
+display: true,
+text: 'Fluktuasi Aktivitas Menunjukkan Kurangnya Konsistensi',
+font: { size: 14, weight: 'bold' }
+}
+},
+scales: {
+y: {
+beginAtZero: true,
+title: { display: true, text: 'Jumlah Input' }
+}
+}
+}
+});
+}
+
+// Draw Pricing Chart
+function drawPricingChart() {
+const pricingData = [
+{ month: 8, rate: 10.82, provisi: 0.81 },
+{ month: 9, rate: 10.57, provisi: 0.94 },
+{ month: 10, rate: 10.45, provisi: 0.96 },
+{ month: 11, rate: 10.53, provisi: 1.20 },
+{ month: 12, rate: 11.62, provisi: 1.13 }
+];
+
+const ctx = document.getElementById('pricingChart').getContext('2d');
+new Chart(ctx, {
+type: 'line',
+data: {
+labels: pricingData.map(d => `Bulan ${d.month}`),
+datasets: [
+{
+label: 'Rata-rata Rate (%)',
+data: pricingData.map(d => d.rate),
+borderColor: '#1e3c72',
+backgroundColor: 'rgba(30, 60, 114, 0.1)',
+borderWidth: 3,
+fill: true,
+tension: 0.4,
+pointRadius: 6,
+pointBackgroundColor: '#1e3c72',
+pointBorderColor: '#fff',
+pointBorderWidth: 2,
+yAxisID: 'y'
+},
+{
+label: 'Rata-rata Provisi (%)',
+data: pricingData.map(d => d.provisi),
+borderColor: '#e74c3c',
+backgroundColor: 'rgba(231, 76, 60, 0.1)',
+borderWidth: 3,
+fill: true,
+tension: 0.4,
+pointRadius: 6,
+pointBackgroundColor: '#e74c3c',
+pointBorderColor: '#fff',
+pointBorderWidth: 2,
+yAxisID: 'y1'
+}
+]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+interaction: {
+mode: 'index',
+intersect: false
+},
+plugins: {
+legend: {
+display: true,
+position: 'top',
+labels: { font: { size: 12, weight: 'bold' } }
+},
+title: {
+display: true,
+text: 'Pasar Dinamis Membutuhkan Monitoring Konsisten',
+font: { size: 14, weight: 'bold' }
+}
+},
+scales: {
+y: {
+type: 'linear',
+display: true,
+position: 'left',
+title: { display: true, text: 'Rate (%)' }
+},
+y1: {
+type: 'linear',
+display: true,
+position: 'right',
+title: { display: true, text: 'Provisi (%)' },
+grid: { drawOnChartArea: false }
+}
+}
+}
+});
+}
+
+// Update Area Comparison
+function updateAreaComparison() {
+const filter = document.getElementById('regionalFilter').value;
+const areaData = [
+{ name: 'MEDAN', input: 43, active: 5, regional: 'REGIONAL I' },
+{ name: 'SUKABUMI', input: 39, active: 5, regional: 'REGIONAL II' },
+{ name: 'CIREBON', input: 33, active: 5, regional: 'REGIONAL II' },
+{ name: 'SURAPATI CORE', input: 32, active: 5, regional: 'REGIONAL II' },
+{ name: 'TASIKMALAYA', input: 26, active: 5, regional: 'REGIONAL II' },
+{ name: 'SUBANG', input: 24, active: 5, regional: 'REGIONAL II' },
+{ name: 'DIPONEGORO', input: 23, active: 5, regional: 'REGIONAL II' },
+{ name: 'LAMPUNG', input: 20, active: 5, regional: 'REGIONAL I' },
+{ name: 'PURWAKARTA', input: 15, active: 5, regional: 'REGIONAL II' },
+{ name: 'AMPERA', input: 13, active: 5, regional: 'REGIONAL I' },
+{ name: 'SURABAYA', input: 4, active: 2, regional: 'REGIONAL III' },
+{ name: 'PURWOKERTO', input: 7, active: 2, regional: 'REGIONAL III' },
+{ name: 'MAKASAR', input: 11, active: 2, regional: 'REGIONAL IV' },
+{ name: 'SOLO', input: 13, active: 2, regional: 'REGIONAL III' },
+{ name: 'TANGERANG', input: 3, active: 3, regional: 'REGIONAL II' },
+{ name: 'BOGOR', input: 5, active: 3, regional: 'REGIONAL II' },
+{ name: 'CORPORAT', input: 5, active: 3, regional: 'REGIONAL II' },
+{ name: 'MALANG', input: 5, active: 3, regional: 'REGIONAL III' },
+{ name: 'MANADO', input: 5, active: 3, regional: 'REGIONAL IV' },
+{ name: 'PEKANBARU', input: 6, active: 3, regional: 'REGIONAL I' }
+];
+
+const filtered = filter ? areaData.filter(a => a.regional === filter) : areaData;
+const active = filtered.filter(a => a.active === 5).sort((a, b) => b.input - a.input).slice(0, 10);
+const passive = filtered.filter(a => a.active <= 3).sort((a, b) => a.input - b.input).slice(0, 10);
+
+document.getElementById('activeAreasList').innerHTML = active.map(a => 
+`<div class="area-item"><span class="name">${a.name}</span><span class="value">${a.input} input</span></div>`
+).join('');
+
+document.getElementById('passiveAreasList').innerHTML = passive.map(a => 
+`<div class="area-item passive"><span class="name">${a.name}</span><span class="value">${a.input} input</span></div>`
+).join('');
+}
+
+// Update Intelligence Catalog
+function updateIntellijenCatalog() {
+const filter = document.getElementById('bankFilter').value;
+const filtered = filter ? strategicIntelligence.filter(i => i.bank.includes(filter)) : strategicIntelligence;
+
+document.getElementById('intelligenceCatalog').innerHTML = filtered.map(intel => `
+<div class="intel-card ${intel.highlight ? 'highlight' : ''}">
+<h4>${intel.title}</h4>
+<div class="bank">🏦 ${intel.bank}</div>
+<div class="location">📍 ${intel.regional} / ${intel.area}</div>
+<div class="description">${intel.description}</div>
+</div>
+`).join('');
+}
+
+// Switch Tab
+function switchTab(tabName) {
+document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+document.getElementById(tabName).classList.add('active');
+event.target.classList.add('active');
+}
+
+// Initialize on Load
+window.addEventListener('load', initDashboard);
+</script>
+</body>
+</html>
